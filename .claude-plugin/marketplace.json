@@ -1,0 +1,15 @@
+{
+  "name": "loom",
+  "description": "Drew's personal Claude Code process layer",
+  "owner": {
+    "name": "Drew McFarland",
+    "url": "https://github.com/Mountain-Dr3w"
+  },
+  "plugins": [
+    {
+      "name": "loom",
+      "description": "Opinionated process layer: design-before-code, autonomous execution, verify-before-done.",
+      "source": "./"
+    }
+  ]
+}

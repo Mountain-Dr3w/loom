@@ -1,0 +1,26 @@
+{
+  "name": "loom",
+  "description": "Drew's opinionated process layer: design-before-code, autonomous execution, verify-before-done — layered on superpowers.",
+  "author": {
+    "name": "Drew McFarland",
+    "url": "https://github.com/Mountain-Dr3w"
+  },
+  "homepage": "https://github.com/Mountain-Dr3w/loom",
+  "repository": "https://github.com/Mountain-Dr3w/loom",
+  "license": "MIT",
+  "keywords": ["process", "autonomy", "verification", "skills", "workflow"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Loom",
+    "shortDescription": "Design-before-code, autonomous execution, verify-before-done",
+    "longDescription": "Loom is an opinionated process layer: write a plan to disk before coding, implement autonomously via subagents without pausing for approval, and never claim done without fresh verification evidence. Tests only when asked. The full constitution is in AGENTS.md.",
+    "developerName": "Drew McFarland",
+    "category": "Coding",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "Plan and build this autonomously.",
+      "Run this to completion and verify it."
+    ],
+    "brandColor": "#E2725B"
+  }
+}

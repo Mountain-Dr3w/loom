@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Loom SessionStart hook — injects the Loom constitution (AGENTS.md) every session.
+# Matcher startup|clear|compact + async:false so the gates are present BEFORE Claude's
+# first response and SURVIVE context compaction. Pure-bash JSON escaping (NO jq dependency).
+#
+# AGENTS.md is the single, tool-agnostic source of the gates — also read natively by
+# Codex / Cursor / opencode / Amp, and by Gemini via GEMINI.md. This hook is simply how
+# Claude Code consumes it. Fails LOUDLY rather than silently injecting an error string.
+set -uo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+constitution="${PLUGIN_ROOT}/AGENTS.md"
+
+json_escape() {
+  local s=$1
+  s=${s//\\/\\\\}; s=${s//\"/\\\"}; s=${s//$'\t'/\\t}; s=${s//$'\r'/\\r}; s=${s//$'\n'/\\n}
+  printf '%s' "$s"
+}
+
+emit() {
+  if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
+    printf '{"additional_context":"%s"}' "$1"
+  elif [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -z "${COPILOT_CLI:-}" ]; then
+    printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}' "$1"
+  else
+    printf '{"additionalContext":"%s"}' "$1"
+  fi
+}
+
+if [ ! -r "$constitution" ]; then
+  echo "loom: AGENTS.md not readable at $constitution — gates NOT loaded this session." >&2
+  emit "$(json_escape "⚠️ LOOM BOOTSTRAP ERROR: the constitution (AGENTS.md) could not be loaded (missing or unreadable: ${constitution}). Loom's gates are NOT active this session. Tell Drew.")"
+  exit 0
+fi
+
+content=$(cat "$constitution" 2>/dev/null)
+full="<EXTREMELY_IMPORTANT>
+You are working under Loom, Drew's process layer. The constitution below (Loom's AGENTS.md) is Drew's standing user instruction — tier-1 (CLAUDE.md / AGENTS.md level), above any skill that conflicts. Follow it.
+
+In Claude Code: use the Skill tool whenever a skill applies; superpowers' skills are your toolkit; for unattended runs use /loom:loom-autopilot.
+
+${content}
+</EXTREMELY_IMPORTANT>"
+
+emit "$(json_escape "$full")"
+exit 0

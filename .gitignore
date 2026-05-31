@@ -1,0 +1,7 @@
+.DS_Store
+.loom/
+node_modules/
+*.log
+
+# Internal design doc — kept local (contains private project list + security-model analysis)
+docs/

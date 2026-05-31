@@ -1,0 +1,13 @@
+{
+  "name": "loom",
+  "displayName": "Loom",
+  "description": "Opinionated process layer: design-before-code, autonomous execution, verify-before-done.",
+  "author": {
+    "name": "Drew McFarland"
+  },
+  "homepage": "https://github.com/Mountain-Dr3w/loom",
+  "repository": "https://github.com/Mountain-Dr3w/loom",
+  "license": "MIT",
+  "keywords": ["process", "autonomy", "verification", "skills", "workflow"],
+  "skills": "./skills/"
+}
